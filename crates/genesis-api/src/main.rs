@@ -556,13 +556,16 @@ impl Access {
         {
             return Ok(None);
         }
-        let origin = env::var("GENESIS_PUBLIC_ORIGIN")?;
+        let origin = env::var("GENESIS_PUBLIC_ORIGIN")
+            .context("GENESIS_PUBLIC_ORIGIN must be set to the exact HTTPS site origin")?;
         let url = reqwest::Url::parse(&origin)?;
         anyhow::ensure!(
             url.scheme() == "https" && url.origin().ascii_serialization() == origin,
             "Use an HTTPS frontend origin without a trailing slash"
         );
-        let password = env::var("GENESIS_ACCESS_PASSWORD")?;
+        let password = env::var("GENESIS_ACCESS_PASSWORD").context(
+            "GENESIS_ACCESS_PASSWORD must be set to enable the required hosted Basic Auth gate",
+        )?;
         anyhow::ensure!(
             password.len() >= 24 && password.bytes().all(|b| b.is_ascii_graphic()),
             "Use a random password of at least 24 printable ASCII characters without spaces"

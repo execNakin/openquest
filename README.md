@@ -79,7 +79,7 @@ Planner, workers and the question agent have `search_literature` and `open_paper
 
 Offline roles remain rules with `llm_used=false`; historical live records retain the old two-call advisory workflow. Copy `.env.example` to `.env` only if you do not already have a private `.env`.
 
-For NVIDIA Nemotron, copy `.env.example` to `.env` and set only `NVIDIA_API_KEY`. The server supplies the NVIDIA endpoint, model, streaming Chat Completions, thinking mode, temperature 1, top_p 0.95 and a 16,384 token ceiling by default. The key stays on the server and is never sent to the browser. On Vercel, set it as a server-side project environment variable. The full guide is in [docs/deployment.md](docs/deployment.md).
+For NVIDIA Nemotron, copy `.env.example` to `.env` and set only `NVIDIA_API_KEY`. The server supplies the NVIDIA endpoint, model, streaming Chat Completions, thinking mode, temperature 1, top_p 0.95 and a 16,384 token ceiling by default. The key stays on the server and is never sent to the browser. On Vercel, set it as a server-side project environment variable. Hosted Vercel deployments also require `GENESIS_PUBLIC_ORIGIN` and a random `GENESIS_ACCESS_PASSWORD` to keep Basic Auth enabled. The full setup is in [docs/deployment.md](docs/deployment.md).
 
 ```dotenv
 NVIDIA_API_KEY=your_key_here
