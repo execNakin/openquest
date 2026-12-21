@@ -1,6 +1,6 @@
 # GENESIS MED
 
-[Deploy OpenQuest with GitHub, Vercel and a persistent API](docs/deployment.md)
+[Deploy OpenQuest as one Vercel project](docs/deployment.md)
 
 A local AI medical research assistant built with Rust and Python, continuing the supplied GENESIS MED proposal. Start with a disease or research goal, retrieve public papers, appraise evidence, compare hypotheses, challenge them through NEMESIS and develop a measurable proposal with a cited report. Rust controls actions, durable history, budgets and completion checks. General investigations remain available for other fields.
 
@@ -79,7 +79,7 @@ Planner, workers and the question agent have `search_literature` and `open_paper
 
 Offline roles remain rules with `llm_used=false`; historical live records retain the old two-call advisory workflow. Copy `.env.example` to `.env` only if you do not already have a private `.env`.
 
-For NVIDIA Nemotron, copy `.env.example` to `.env` and set only `NVIDIA_API_KEY`. The server supplies the NVIDIA endpoint, model, streaming Chat Completions, thinking mode, temperature 1, top_p 0.95 and a 16,384 token ceiling by default. The key stays on the server and is never sent to the browser. On a hosted backend, put the same key in that service's private environment settings; do not add it to Vercel's frontend project.
+For NVIDIA Nemotron, copy `.env.example` to `.env` and set only `NVIDIA_API_KEY`. The server supplies the NVIDIA endpoint, model, streaming Chat Completions, thinking mode, temperature 1, top_p 0.95 and a 16,384 token ceiling by default. The key stays on the server and is never sent to the browser. On Vercel, set it as a server-side project environment variable. The full guide is in [docs/deployment.md](docs/deployment.md).
 
 ```dotenv
 NVIDIA_API_KEY=your_key_here
