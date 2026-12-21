@@ -36,6 +36,7 @@ pub(crate) async fn worker(
         .env_remove("GENESIS_DISCORD_WEBHOOK_URL")
         .kill_on_drop(true)
         .env_remove("GENESIS_LLM_API_KEY")
+        .env_remove("NVIDIA_API_KEY")
         .env_remove("OPENALEX_API_KEY")
         .env_remove("SEMANTIC_SCHOLAR_API_KEY")
         .stdin(Stdio::piped())

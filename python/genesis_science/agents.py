@@ -186,10 +186,16 @@ def request_model(
     nvidia_temperature=1.0,
 ):
     """One real provider request; no retries, fallback, tools or filesystem authority."""
-    base, model = os.getenv("GENESIS_LLM_BASE_URL", ""), os.getenv("GENESIS_LLM_MODEL", "")
+    api_key = os.getenv("NVIDIA_API_KEY") or os.getenv("GENESIS_LLM_API_KEY")
+    configured_base = os.getenv("GENESIS_LLM_BASE_URL", "").strip()
+    configured_model = os.getenv("GENESIS_LLM_MODEL", "").strip()
+    nvidia_key_only = not configured_base and not configured_model and bool(api_key)
+    base = configured_base or ("https://integrate.api.nvidia.com/v1" if nvidia_key_only else "")
+    model = configured_model or ("nvidia/nemotron-3-ultra-550b-a55b" if nvidia_key_only else "")
     if not base or not model:
         raise GateError(
-            "provider_unconfigured", "Live mode requires explicit LLM BASE_URL and MODEL"
+            "provider_unconfigured",
+            "Live mode needs NVIDIA_API_KEY or an explicit provider BASE_URL and MODEL",
         )
     parsed = urlparse(base)
     if parsed.scheme != "https" and not (
@@ -218,7 +224,7 @@ def request_model(
         and base.rstrip("/") == "https://integrate.api.nvidia.com/v1"
         and model == "nvidia/nemotron-3-ultra-550b-a55b"
     ):
-        if not os.getenv("GENESIS_LLM_API_KEY"):
+        if not api_key:
             raise GateError("provider_unconfigured", "NVIDIA requires a server-side API key")
         body.update(
             temperature=nvidia_temperature,
@@ -226,11 +232,13 @@ def request_model(
             max_tokens=16384,
             chat_template_kwargs={"enable_thinking": not concise},
         )
-    streaming = os.getenv("GENESIS_LLM_STREAM", "false").lower() == "true"
+    streaming = (
+        os.getenv("GENESIS_LLM_STREAM", "true" if nvidia_key_only else "false").lower() == "true"
+    )
     body["stream"] = streaming
     headers = {"Content-Type": "application/json", "User-Agent": "GENESIS-MED/0.1"}
-    if key := os.getenv("GENESIS_LLM_API_KEY"):
-        headers["Authorization"] = f"Bearer {key}"
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
     endpoint = base.rstrip("/") + ("/responses" if api == "responses" else "/chat/completions")
     request = Request(endpoint, json.dumps(body).encode(), headers)
     started = time.perf_counter()

@@ -167,7 +167,8 @@ def model_call(messages, directory, number, timeout):
     reader = read_responses_response
     if BASE == NVIDIA:
         endpoint = BASE + "/chat/completions"
-        headers["Authorization"] = "Bearer " + os.environ["GENESIS_LLM_API_KEY"]
+        key = os.environ.get("NVIDIA_API_KEY") or os.environ["GENESIS_LLM_API_KEY"]
+        headers["Authorization"] = "Bearer " + key
         reader = read_model_response
         body = dict(
             model=MODEL,
@@ -476,8 +477,8 @@ def main():
 
         load_env()
         BASE, MODEL = NVIDIA, "nvidia/nemotron-3-ultra-550b-a55b"
-        if not os.getenv("GENESIS_LLM_API_KEY"):
-            parser.error("NVIDIA requires GENESIS_LLM_API_KEY")
+        if not (os.getenv("NVIDIA_API_KEY") or os.getenv("GENESIS_LLM_API_KEY")):
+            parser.error("NVIDIA requires NVIDIA_API_KEY")
     api = "chat_completions" if args.nvidia else "responses"
     for key, expected in {
         "GENESIS_LLM_BASE_URL": BASE,

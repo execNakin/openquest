@@ -79,26 +79,13 @@ Planner, workers and the question agent have `search_literature` and `open_paper
 
 Offline roles remain rules with `llm_used=false`; historical live records retain the old two-call advisory workflow. Copy `.env.example` to `.env` only if you do not already have a private `.env`.
 
-For NVIDIA Nemotron, configure the backend and supply the key privately. This model uses streaming Chat Completions with thinking enabled, temperature 1, top_p 0.95 and a 16,384 token ceiling. Only assistant content goes into the answer.
+For NVIDIA Nemotron, copy `.env.example` to `.env` and set only `NVIDIA_API_KEY`. The server supplies the NVIDIA endpoint, model, streaming Chat Completions, thinking mode, temperature 1, top_p 0.95 and a 16,384 token ceiling by default. The key stays on the server and is never sent to the browser. On a hosted backend, put the same key in that service's private environment settings; do not add it to Vercel's frontend project.
 
 ```dotenv
-GENESIS_LLM_BASE_URL=https://integrate.api.nvidia.com/v1
-GENESIS_LLM_MODEL=nvidia/nemotron-3-ultra-550b-a55b
-GENESIS_LLM_STREAM=true
-GENESIS_LLM_API=chat_completions
+NVIDIA_API_KEY=your_key_here
 ```
 
-Set `GENESIS_LLM_API_KEY` on the API server. Verify account access with a synthetic prompt before enabling live work. The local AstraSol configuration verified during development follows.
-
-```dotenv
-GENESIS_LLM_BASE_URL=http://127.0.0.1:8000/v1
-GENESIS_LLM_MODEL=gpt-6.1-sol
-GENESIS_LLM_STREAM=true
-GENESIS_LLM_API=responses
-GENESIS_LLM_API_KEY=
-```
-
-This explicitly uses `/v1/responses`. AstraSol's `/v1/chat/completions` converter lost events split across network chunks during testing. The app rejects incomplete answers; it does not infer success from valid-looking JSON or silently change providers. `chat_completions` remains the default API for other compatible providers. Restart the server after changing `.env`. [Provider contract and API guide](docs/api.md) explain both transports.
+The app rejects incomplete answers; it does not infer success from valid-looking JSON or silently change providers. Advanced OpenAI-compatible provider overrides remain available through server environment variables. Restart the server after changing `.env`. [Provider contract and API guide](docs/api.md) explain the supported transports.
 
 ## Literature access
 

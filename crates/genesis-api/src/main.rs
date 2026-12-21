@@ -9,6 +9,7 @@ mod investigation_model;
 mod investigation_store;
 mod investigation_tools;
 mod literature;
+mod provider;
 mod research;
 mod store;
 mod worker;
@@ -95,11 +96,13 @@ fn read_optional(path: PathBuf) -> Result<Option<Value>> {
     }
 }
 async fn system(State(app): State<App>) -> Json<Value> {
+    let provider = provider::settings();
+    let configured = provider.configured();
     Json(
         json!({"name":"GENESIS MED","version":"0.2.0","engine":"Rust + Python / general literature research",
-        "llm_configured":env::var("GENESIS_LLM_BASE_URL").is_ok() && env::var("GENESIS_LLM_MODEL").is_ok(),
-        "llm_model":env::var("GENESIS_LLM_MODEL").ok(),
-        "llm_api":env::var("GENESIS_LLM_API").unwrap_or_else(|_| "chat_completions".into()),
+        "llm_configured":configured,
+        "llm_model":if configured {provider.model} else {None},
+        "llm_api":provider.api,
         "data_source":"public_literature","python_available":app.root.join(".venv/bin/python").exists(),
         "capabilities":investigation::capabilities(),"optional_extension":{"path":"/legacy.html","data_source":"synthetic","engine":"SciPy OLS; not limma"},
         "limitations":["Research and learning only","Bounded search; semantic entailment and novelty require review","Local single-workspace app; no authenticated identity"]}),
@@ -140,13 +143,11 @@ async fn create(
             "Unknown scenario or execution mode".into(),
         ));
     }
-    if input.mode == "live"
-        && (env::var("GENESIS_LLM_BASE_URL").is_err() || env::var("GENESIS_LLM_MODEL").is_err())
-    {
+    let provider = provider::settings();
+    if input.mode == "live" && !provider.configured() {
         return Err(ApiError(
             StatusCode::UNPROCESSABLE_ENTITY,
-            "Live AI is not configured. Use offline scientific mode or configure a provider."
-                .into(),
+            "Live AI needs a server-side provider configuration. Set NVIDIA_API_KEY or configure a compatible provider.".into(),
         ));
     }
     let id = Uuid::new_v4().to_string();
@@ -157,8 +158,8 @@ async fn create(
         "method":"OLS / Student t / BH","covariates":["age","sex","batch"],
         "fdr":0.05,"min_effect":0.5,"min_stability":0.8,"bootstrap_iterations":200,
         "max_candidates":10,"enrichment_permutations":200,"tool_timeout_seconds":90,
-        "llm_model":if input.mode == "live" {env::var("GENESIS_LLM_MODEL").ok()} else {None},
-        "llm_api":if input.mode == "live" {Some(env::var("GENESIS_LLM_API").unwrap_or_else(|_| "chat_completions".into()))} else {None},
+        "llm_model":if input.mode == "live" {provider.model} else {None},
+        "llm_api":if input.mode == "live" {Some(provider.api)} else {None},
         "notice":"Synthetic data only. Research education; no diagnosis or treatment."});
     let bytes = serde_json::to_vec(&plan)?;
     let sha = gates::hash(&bytes);

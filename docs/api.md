@@ -136,14 +136,15 @@ Investigation artifacts are named `research_search_1.json` through `research_sea
 
 ## Agent provider contract
 
-Configuration is explicit; no provider/model is inferred and no API fallback runs:
+The default NVIDIA setup needs only a server-side `NVIDIA_API_KEY`. It selects the NVIDIA endpoint and Nemotron model; no provider fallback runs. Explicit `GENESIS_LLM_*` settings override these defaults for other compatible providers:
 
 | Setting | Meaning |
 |---|---|
-| `GENESIS_LLM_BASE_URL` | HTTPS or loopback HTTP base ending in `/v1`, without credentials. |
-| `GENESIS_LLM_MODEL` | Requested model identifier. |
-| `GENESIS_LLM_API_KEY` | Optional; empty means no Authorization header. |
-| `GENESIS_LLM_STREAM` | `true` for SSE; default `false`. |
+| `NVIDIA_API_KEY` | NVIDIA credential kept on the API server; enables the default provider and model. |
+| `GENESIS_LLM_BASE_URL` | Optional override: HTTPS or loopback HTTP base ending in `/v1`, without credentials. |
+| `GENESIS_LLM_MODEL` | Optional requested model identifier override. |
+| `GENESIS_LLM_API_KEY` | Backward-compatible key name for other provider configurations. |
+| `GENESIS_LLM_STREAM` | `true` for SSE; defaults to `true` for NVIDIA and `false` for custom providers. |
 | `GENESIS_LLM_API` | `chat_completions` (default) or `responses`. |
 
 Chat requests use `/chat/completions`, `messages`, `temperature:0` and `max_tokens:1800` for agent decisions (900 for historical advisory calls). The SSE reader requires `finish_reason:"stop"`; `[DONE]` alone is insufficient. Truncated foreign `response.*` events in the chat stream are counted, not used as advice. Explicit failure events are rejected.

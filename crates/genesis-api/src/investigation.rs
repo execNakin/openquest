@@ -80,7 +80,8 @@ pub async fn create(
     State(app): State<App>,
     Json(brief): Json<model::Brief>,
 ) -> ApiResult<(StatusCode, Json<Value>)> {
-    let state=model::new_state(brief,json!({"kind":"public_literature_investigation","data_source":"public_apis","model_configured":std::env::var("GENESIS_LLM_MODEL").ok(),"patient_uploads":false}))
+    let provider = crate::provider::settings();
+    let state=model::new_state(brief,json!({"kind":"public_literature_investigation","data_source":"public_apis","model_configured":if provider.configured() {provider.model} else {None},"patient_uploads":false}))
         .map_err(|e|ApiError(StatusCode::UNPROCESSABLE_ENTITY,e.to_string()))?;
     let id = Uuid::new_v4().to_string();
     let record = app.store.create_investigation(&id, &state)?;
@@ -200,6 +201,7 @@ async fn worker(app: &App, id: &str, command: &str, input: &Value) -> Result<Val
     if command != "investigation-turn" {
         for key in [
             "GENESIS_LLM_API_KEY",
+            "NVIDIA_API_KEY",
             "NCBI_CONTACT_EMAIL",
             "CROSSREF_CONTACT_EMAIL",
             "NCBI_API_KEY",
@@ -797,8 +799,7 @@ pub async fn start(
     if row.revision != input.revision || !["ready", "paused"].contains(&row.state.status.as_str()) {
         return Err(ApiError(StatusCode::CONFLICT,"Start needs the latest ready/paused revision; use recovery after failure or cancellation".into()));
     }
-    if std::env::var("GENESIS_LLM_BASE_URL").is_err() || std::env::var("GENESIS_LLM_MODEL").is_err()
-    {
+    if !crate::provider::settings().configured() {
         return Err(ApiError(
             StatusCode::CONFLICT,
             "Configure a model to use AI, or run branches and edit artifacts manually".into(),

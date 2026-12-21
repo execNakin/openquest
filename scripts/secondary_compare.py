@@ -38,18 +38,30 @@ def sha(value):
 def load_env():
     for line in (ROOT / ".env").read_text().splitlines():
         line = line.strip()
-        if line.startswith("GENESIS_") and "=" in line:
+        if (line.startswith("GENESIS_") or line.startswith("NVIDIA_API_KEY=")) and "=" in line:
             key, value = line.split("=", 1)
             os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+    if os.environ.get("NVIDIA_API_KEY") and not os.environ.get("GENESIS_LLM_API_KEY"):
+        os.environ["GENESIS_LLM_API_KEY"] = os.environ["NVIDIA_API_KEY"]
+    if os.environ.get("NVIDIA_API_KEY"):
+        os.environ.setdefault("GENESIS_LLM_BASE_URL", "https://integrate.api.nvidia.com/v1")
+        os.environ.setdefault("GENESIS_LLM_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
+        os.environ.setdefault("GENESIS_LLM_API", "chat_completions")
+        os.environ.setdefault("GENESIS_LLM_STREAM", "true")
 
 
 def settings():
     """Save the matched transport settings, never credentials or their hashes."""
     return {
-        "model": os.environ.get("GENESIS_LLM_MODEL"),
-        "provider_base_url": os.environ.get("GENESIS_LLM_BASE_URL"),
+        "model": os.environ.get("GENESIS_LLM_MODEL")
+        or ("nvidia/nemotron-3-ultra-550b-a55b" if os.environ.get("NVIDIA_API_KEY") else None),
+        "provider_base_url": os.environ.get("GENESIS_LLM_BASE_URL")
+        or ("https://integrate.api.nvidia.com/v1" if os.environ.get("NVIDIA_API_KEY") else None),
         "api": os.environ.get("GENESIS_LLM_API", "chat_completions"),
-        "streaming": os.environ.get("GENESIS_LLM_STREAM", "false").lower() == "true",
+        "streaming": os.environ.get(
+            "GENESIS_LLM_STREAM", "true" if os.environ.get("NVIDIA_API_KEY") else "false"
+        ).lower()
+        == "true",
         "chat_tokens": REQUEST_LIMITS["chat_tokens"],
         "response_tokens": REQUEST_LIMITS["response_tokens"],
         "provider_timeout_seconds": REQUEST_LIMITS["timeout_seconds"],

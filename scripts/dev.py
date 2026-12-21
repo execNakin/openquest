@@ -28,8 +28,12 @@ def main():
                 continue
             key, value = line.split("=", 1)
             if key.strip().startswith("GENESIS_") or key.strip() in {
-                "NCBI_API_KEY", "NCBI_CONTACT_EMAIL", "CROSSREF_CONTACT_EMAIL",
-                "OPENALEX_API_KEY", "SEMANTIC_SCHOLAR_API_KEY",
+                "NVIDIA_API_KEY",
+                "NCBI_API_KEY",
+                "NCBI_CONTACT_EMAIL",
+                "CROSSREF_CONTACT_EMAIL",
+                "OPENALEX_API_KEY",
+                "SEMANTIC_SCHOLAR_API_KEY",
             }:
                 env.setdefault(key.strip(), value.strip().strip("\"'"))
     if args.port is not None:

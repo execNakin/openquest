@@ -50,6 +50,34 @@ def test_nemotron_stream_excludes_reasoning_and_reads_usage(monkeypatch, helper_
     assert text == "OK" and meta["tokens"] == 22 and "private" not in json.dumps(meta)
 
 
+def test_nvidia_key_only_env_uses_default_provider(monkeypatch):
+    for name in (
+        "GENESIS_LLM_BASE_URL",
+        "GENESIS_LLM_MODEL",
+        "GENESIS_LLM_API_KEY",
+        "GENESIS_LLM_API",
+        "GENESIS_LLM_STREAM",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-secret")
+
+    def respond(request, timeout):
+        assert request.full_url == "https://integrate.api.nvidia.com/v1/chat/completions"
+        assert request.get_header("Authorization") == "Bearer test-only-secret"
+        body = json.loads(request.data)
+        assert body["model"] == "nvidia/nemotron-3-ultra-550b-a55b"
+        assert body["stream"] is True
+        return io.BytesIO(
+            b'data: {"choices":[{"delta":{"content":"OK"},"finish_reason":"stop"}]}\n\n'
+            b'data: {"choices":[],"usage":{"total_tokens":3}}\n\n'
+            b"data: [DONE]\n\n"
+        )
+
+    monkeypatch.setattr(agents, "urlopen", respond)
+    text, metadata = agents.request_model([{"role": "user", "content": "Reply OK"}])
+    assert text == "OK" and metadata["tokens"] == 3
+
+
 def test_live_access_denial_is_sanitized_and_never_becomes_offline(monkeypatch):
     configure(monkeypatch)
 

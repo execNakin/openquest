@@ -11,7 +11,7 @@ Create an empty private repository and set `origin` to its URL. Push `main` with
 1. Deploy the root Dockerfile to a single long-running Linux container with TLS termination. Attach a persistent volume at `/app/runtime` writable by UID 10001. Take backups of that entire directory with the service stopped. Drain active work before updating. Restore to a separate instance to test recovery.
 2. Use the image's `GENESIS_HOST=0.0.0.0`. The service uses the host's `PORT` or 8787 unless `GENESIS_PORT` overrides it. Use TCP health checks. The API returns 401 to anonymous HTTP requests.
 3. Set `GENESIS_PUBLIC_ORIGIN` to the final Vercel HTTPS origin without a trailing slash. Set `GENESIS_ACCESS_PASSWORD` to a random secret such as the output of `openssl rand -hex 32`. Login is `openquest`. Keep TLS on both public endpoints. Apply request limits at the hosting edge.
-4. Set the four NVIDIA variables in the README and `GENESIS_LLM_API_KEY` in the backend secret store. Leave Discord unset until a replacement webhook is available. Never copy the local `.env` into a build.
+4. Set only `NVIDIA_API_KEY` for model access in the backend's private environment settings. The service defaults to NVIDIA's endpoint and Nemotron model. `GENESIS_PUBLIC_ORIGIN` and `GENESIS_ACCESS_PASSWORD` are hosting security settings, not entries in the local `.env`. Leave Discord unset until a replacement webhook is available. Never copy the local `.env` into a build.
 
 ## Vercel
 

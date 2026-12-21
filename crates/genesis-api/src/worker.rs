@@ -136,6 +136,7 @@ pub(crate) async fn tool_at(
         .kill_on_drop(true);
     if !["advise", "review", "agent-turn", "agent-chat-turn"].contains(&command) {
         process.env_remove("GENESIS_LLM_API_KEY");
+        process.env_remove("NVIDIA_API_KEY");
     }
     for (key, value) in extra {
         process.arg(key).arg(value);
