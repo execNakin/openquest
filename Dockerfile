@@ -14,7 +14,9 @@ COPY --from=builder /app/target/release/genesis-api /usr/local/bin/genesis-api
 COPY --from=builder /app/crates crates
 COPY Cargo.toml Cargo.lock ./
 COPY config config
-COPY data/secondary data/secondary
+COPY data/secondary/instructions-v1.txt data/secondary/instructions-v1.txt
+COPY data/secondary/instructions-v2.txt data/secondary/instructions-v2.txt
+COPY data/secondary/knowledge data/secondary/knowledge
 COPY web web
 ENV GENESIS_ROOT=/app GENESIS_HOST=0.0.0.0 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER quest

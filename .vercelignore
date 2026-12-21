@@ -1,10 +1,25 @@
+# Keep the container build context explicit. Secrets, generated data and local
+# workspace files stay excluded by the catch-all and are never re-included.
 *
 !vercel.json
-!scripts/
-scripts/*
-!scripts/vercel-build.mjs
+!Dockerfile
+!.dockerignore
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/**
+!pyproject.toml
+!uv.lock
+!python/
+!python/genesis_science/
+!python/genesis_science/**
+!config/
+!config/**
+!data/
+!data/secondary/
+!data/secondary/instructions-v1.txt
+!data/secondary/instructions-v2.txt
+!data/secondary/knowledge/
+!data/secondary/knowledge/*.md
 !web/
-web/*
-!web/*.js
-!web/*.css
-!web/*.svg
+!web/**
