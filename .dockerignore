@@ -1,0 +1,14 @@
+**
+!Cargo.toml
+!Cargo.lock
+!crates/**
+!config/**
+!data/secondary/instructions-v[12].txt
+!data/secondary/knowledge/*.md
+!uv.lock
+!pyproject.toml
+!python/genesis_science/**
+!web/**
+**/.env*
+**/__pycache__
+**/*.pyc

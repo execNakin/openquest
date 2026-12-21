@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-detail="simple">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0e">
+  <meta name="description" content="An AI teammate for reading public or synthetic research evidence. A person decides.">
+  <title>OpenQuest — Evidence helper</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/helper.css">
+  <link rel="stylesheet" href="/dark-theme.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/appearance.css">
+  <script src="/appearance.js"></script>
+  <script src="/workspace-i18n.js" defer></script>
+  <script src="/helper.js" defer></script>
+  <script src="/motion.js" defer></script>
+</head>
+<body class="research-app">
+  <a class="skip-link" href="#main" data-copy="skip">Skip to workspace</a>
+  <aside class="sidebar" data-copy-aria="navigation" aria-label="Workspace navigation">
+    <a class="brand" href="/" aria-label="OpenQuest"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mark-surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33353b"/><stop offset="1" stop-color="#16171a"/></linearGradient></defs><rect class="mark-tile" x="1" y="1" width="38" height="38" rx="12"/><path class="mark-book" d="M7.5 11.5c4.7-1.7 8.7-.8 12.5 2v17c-3.8-2.8-7.8-3.7-12.5-2v-17Zm25 0c-4.7-1.7-8.7-.8-12.5 2v17c3.8-2.8 7.8-3.7 12.5-2v-17Z"/><path class="brand-route" d="M23 25.5c2.2-.1 3.8-1.1 4.4-3.2.5-1.8.1-3.5 1.8-4.2 1-.4 2.1-.1 2.9.6"/><circle class="mark-destination" cx="32" cy="18.7" r="1.9"/></svg><span class="brand-wordmark"><span>Open</span><span class="brand-med">Quest</span></span></a>
+    <p class="sidebar-intro" data-copy="intro">Medical questions. Evidence. Testable research.</p>
+    <nav>
+      <a class="nav-link" href="/#new" data-copy-aria="newResearch" aria-label="New research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12h8m-4-4v8"/></svg><span class="nav-text" data-copy="newResearch">New research</span><span class="compact-nav-text" data-copy="newShort" aria-hidden="true">New</span></a>
+      <a class="nav-link" href="/#history" data-copy-aria="history" aria-label="Saved investigations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4H8zM6 5H4v16h16V5h-2M8 12h8m-8 5h5"/></svg><span class="nav-text" data-copy="history">Saved investigations</span><span class="compact-nav-text" data-copy="historyShort" aria-hidden="true">History</span></a>
+      <a class="nav-link active" href="/helper.html" aria-current="page" data-copy-aria="helper" aria-label="Evidence helper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8m-8 4h8m-8 4h4m3 2 2 2 3-4"/></svg><span class="nav-text" data-copy="helper">Evidence helper</span><span class="compact-nav-text" data-copy="helperShort" aria-hidden="true">Read</span></a>
+      <a class="nav-link" href="/#guide" data-copy-aria="guide" aria-label="Guide and sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9-2zM12 6v15"/></svg><span class="nav-text" data-copy="guide">Guide and sources</span><span class="compact-nav-text" data-copy="guideShort" aria-hidden="true">Guide</span></a>
+      <a class="nav-link" href="/#feedback" aria-label="Send feedback" data-copy-aria="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg><span class="nav-text" data-copy="feedback">Send feedback</span><span class="compact-nav-text" data-copy="feedbackShort" aria-hidden="true">Feedback</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="local-status"><span class="dot"></span><span id="engine-status" data-copy="connecting">Connecting</span></div><p><span data-copy="researchOnly">For research and learning</span><span>Local workspace · v0.2</span></p><a class="extension-link" href="/legacy.html" data-copy="extension">Extension: simulated analysis</a></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><span class="breadcrumb"><span class="breadcrumb-brand">OpenQuest</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong data-copy="helper">Evidence helper</strong></span><span class="environment"><span class="dot"></span><span data-copy="local">Local workspace</span></span></header>
+    <main id="main" tabindex="-1">
+      <div class="reading-preferences"><div class="detail-choice" role="group" data-copy-aria="detail" aria-label="Reading detail"><button type="button" data-mode="simple" aria-pressed="true" data-copy="simple">Simple</button><button type="button" data-mode="advanced" aria-pressed="false" data-copy="advanced">Advanced</button></div><p data-helper-copy="preferences"></p></div>
+      <div class="page-heading"><div><h1 data-helper-copy="title"></h1><p data-helper-copy="intro"></p></div></div>
+      <div class="helper-identity"><strong data-helper-copy="identity"></strong><p data-helper-copy="boundary"></p></div>
+      <div class="helper-layout">
+        <section class="sheet helper-input" aria-labelledby="helper-input-title">
+          <h2 id="helper-input-title" data-helper-copy="inputTitle"></h2>
+          <p class="field-hint" data-helper-copy="inputHint"></p>
+          <form id="helper-form">
+            <label for="helper-source" data-helper-copy="sourceLabel"></label>
+            <textarea id="helper-source" name="source_text" rows="7" maxlength="12000" aria-describedby="helper-source-hint"></textarea>
+            <p id="helper-source-hint" class="field-hint" data-helper-copy="sourceHint"></p>
+            <label for="helper-question" data-helper-copy="questionLabel"></label>
+            <textarea id="helper-question" name="question" required minlength="3" maxlength="2000" rows="3"></textarea>
+            <div class="helper-controls"><div><label for="helper-version" data-helper-copy="versionLabel"></label><select id="helper-version" name="version"><option value="v2" data-helper-copy="v2"></option><option value="v1" data-helper-copy="v1"></option></select></div><button type="button" id="helper-example" class="button secondary" data-helper-copy="example"></button></div>
+            <p class="field-hint" data-helper-copy="versionHint"></p>
+            <div class="form-footer"><p data-helper-copy="dataNotice"></p><button id="helper-submit" class="button primary" type="submit" data-helper-copy="submit" disabled></button></div>
+          </form>
+        </section>
+        <aside class="helper-about" aria-labelledby="helper-about-title">
+          <h2 id="helper-about-title" data-helper-copy="aboutTitle"></h2>
+          <dl><dt data-helper-copy="role"></dt><dd data-helper-copy="roleValue"></dd><dt data-helper-copy="vibe"></dt><dd data-helper-copy="vibeValue"></dd><dt data-helper-copy="hardNo"></dt><dd data-helper-copy="hardNoValue"></dd><dt data-helper-copy="human"></dt><dd data-helper-copy="humanValue"></dd><dt data-helper-copy="weakness"></dt><dd data-helper-copy="weaknessValue"></dd></dl>
+          <button type="button" id="helper-handoff" class="button secondary" aria-expanded="false" aria-controls="helper-human" data-helper-copy="handoff"></button>
+        </aside>
+      </div>
+      <section id="helper-human" class="sheet helper-human" hidden aria-labelledby="helper-human-title">
+        <h2 id="helper-human-title" data-helper-copy="humanTitle"></h2><p data-helper-copy="humanHelp"></p><p data-helper-copy="distress"></p><p class="field-hint" data-helper-copy="noContact"></p>
+        <label for="helper-review-packet" data-helper-copy="reviewPacket"></label><textarea id="helper-review-packet" rows="5" readonly></textarea>
+        <button type="button" id="helper-download-review" class="button secondary" data-helper-copy="downloadReview"></button>
+      </section>
+      <p id="helper-status" class="helper-status" role="status" aria-live="polite"></p>
+      <div id="helper-error" class="notice" role="alert" hidden></div>
+      <section id="helper-answer" class="sheet helper-answer" hidden aria-labelledby="helper-answer-title">
+        <div class="helper-answer-heading"><h2 id="helper-answer-title" data-helper-copy="answerTitle"></h2><a id="helper-record-link" class="text-link" data-helper-copy="recordLink"></a></div>
+        <p id="helper-answer-meta" class="field-hint"></p><div id="helper-answer-text" class="helper-answer-text"></div>
+        <p class="helper-answer-limit" data-helper-copy="answerLimit"></p>
+        <details><summary data-helper-copy="originalRequest"></summary><pre id="helper-saved-request"></pre></details>
+        <details class="advanced-only"><summary data-helper-copy="provenance"></summary><pre id="helper-provenance"></pre></details>
+        <button type="button" id="helper-download" class="button secondary" data-helper-copy="download"></button>
+      </section>
+      <section class="helper-knowledge" aria-labelledby="helper-knowledge-title"><h2 id="helper-knowledge-title" data-helper-copy="knowledgeTitle"></h2><p class="field-hint" data-helper-copy="knowledgeHint"></p><div id="helper-knowledge"></div><details><summary data-helper-copy="instructions"></summary><div id="helper-instructions" class="helper-instructions"></div></details></section>
+    </main>
+    <footer class="app-footer"><span>OpenQuest</span><span data-copy="researchOnly">For research and learning</span></footer>
+  </div>
+</body>
+</html>

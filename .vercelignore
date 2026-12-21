@@ -1,0 +1,10 @@
+*
+!vercel.json
+!scripts/
+scripts/*
+!scripts/vercel-build.mjs
+!web/
+web/*
+!web/*.js
+!web/*.css
+!web/*.svg

@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/genesis-api"]
+resolver = "2"

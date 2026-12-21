@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "run_id": "saved-example-2026-12-06",
+  "query_plan": {
+    "condition": "asthma",
+    "condition_synonyms": [],
+    "intervention": "inhaled corticosteroids",
+    "intervention_synonyms": [],
+    "comparator": "",
+    "outcome": "",
+    "population": "",
+    "date_from": null,
+    "date_to": null,
+    "language": "",
+    "evidence_type": "all",
+    "page_size": 5,
+    "max_pages": 2,
+    "verify_dois": true
+  },
+  "plan_sha256": "4651195bce551e6694f0032dd498d8cfa2b014a444ffc686abdd87f0b9bfe68b",
+  "searched_at": "2026-12-06T16:33:47.658188+00:00",
+  "finished_at": "2026-12-06T16:33:56.815793+00:00",
+  "status": "partial",
+  "providers": [
+    {
+      "provider": "europe_pmc",
+      "queries": [
+        {
+          "branch": "focused",
+          "query": "(TITLE_ABS:\"asthma\" OR MESH:\"asthma\") AND (TITLE_ABS:\"inhaled corticosteroids\")"
+        },
+        {
+          "branch": "broad",
+          "query": "(TITLE_ABS:\"asthma\" OR MESH:\"asthma\")"
+        }
+      ],
+      "status": "unavailable",
+      "result_count": 0,
+      "total_available": null,
+      "error_code": "timeout",
+      "pages": [],
+      "capped": false,
+      "started_at": "2026-12-06T16:33:47.658534+00:00",
+      "finished_at": "2026-12-06T16:33:56.808756+00:00",
+      "excluded_records": []
+    },
+    {
+      "provider": "pubmed",
+      "queries": [
+        {
+          "branch": "focused",
+          "query": "(\"asthma\"[Title/Abstract] OR \"asthma\"[MeSH Terms]) AND (\"inhaled corticosteroids\"[Title/Abstract])"
+        },
+        {
+          "branch": "broad",
+          "query": "(\"asthma\"[Title/Abstract] OR \"asthma\"[MeSH Terms])"
+        }
+      ],
+      "status": "unavailable",
+      "result_count": 0,
+      "total_available": null,
+      "error_code": "contact_required",
+      "pages": [],
+      "capped": false,
+      "started_at": "2026-12-06T16:33:47.658721+00:00",
+      "finished_at": "2026-12-06T16:33:47.658814+00:00",
+      "excluded_records": []
+    },
+    {
+      "provider": "clinical_trials",
+      "queries": [
+        {
+          "branch": "registry",
+          "query": {
+            "query.cond": "\"asthma\"",
+            "query.intr": "\"inhaled corticosteroids\""
+          }
+        }
+      ],
+      "status": "ok",
+      "result_count": 10,
+      "total_available": null,
+      "error_code": null,
+      "pages": [
+        {
+          "page_token": null,
+          "next_page_token": "ZVNj7o2Elu8o3lp9BM2puL7umpOQJJxrZPem2_g",
+          "count": 5,
+          "origin": "live",
+          "retrieved_at": "2026-12-06T16:33:48.073843+00:00",
+          "hash": "18629337e66b75e6bc1ddc92bc02bbefaa2df2efefe84df871349bfc373c82fb"
+        },
+        {
+          "page_token": "ZVNj7o2Elu8o3lp9BM2puL7umpOQJJxrZPem2_g",
+          "next_page_token": "ZVNj7o2Elu8o3lp9BM2puL7umpOQJJxmY_Os2fg",
+          "count": 5,
+          "origin": "live",
+          "retrieved_at": "2026-12-06T16:33:48.860265+00:00",
+          "hash": "e1247e8fe005d2a135e13d6379c7aad8642d16fad434a858c22136d4a8b54f25"
+        }
+      ],
+      "capped": true,
+      "started_at": "2026-12-06T16:33:47.659425+00:00",
+      "finished_at": "2026-12-06T16:33:48.885874+00:00",
+      "excluded_records": []
+    },
+    {
+      "provider": "crossref",
+      "queries": [
+        {
+          "branch": "separate_known_doi_check",
+          "query": "10.1093/nar/gkv007"
+        }
+      ],
+      "status": "ok",
+      "result_count": 1,
+      "total_available": null,
+      "error_code": null,
+      "pages": [],
+      "capped": false,
+      "started_at": "2026-12-06T16:35:10.281980+00:00",
+      "finished_at": "2026-12-06T16:35:10.281980+00:00",
+      "excluded_records": []
+    }
+  ],
+  "records": [
+    {
+      "year": 2015,
+      "published_date": null,
+      "journal_or_registry": null,
+      "doi": "10.1093/nar/gkv007",
+      "doi_original": "10.1093/nar/gkv007",
+      "pmid": null,
+      "pmcid": null,
+      "nct_id": null,
+      "abstract": null,
+      "study_design": null,
+      "results_available": null,
+      "license": null,
+      "access_level": "metadata",
+      "availability_checked_at": null,
+      "study_id": null,
+      "study_status": null,
+      "phase": null,
+      "enrollment": null,
+      "eligibility_summary": null,
+      "last_updated": null,
+      "results_url": null,
+      "record_type": "article",
+      "title": "limma powers differential expression analyses for RNA-sequencing and microarray studies",
+      "authors": [],
+      "publication_type": [
+        "Journal article"
+      ],
+      "conditions": [],
+      "interventions": [],
+      "outcomes": [],
+      "open_access_status": "unknown",
+      "source_database": "crossref",
+      "source_record_url": "https://doi.org/10.1093/nar/gkv007",
+      "retrieved_at": "2026-12-06T16:35:10.274258+00:00",
+      "origin": "saved_example",
+      "raw_payload_hash": "6a690a21936f503ffc2522aeb203777088912fb26ea0598e5ff100a486e4df5c",
+      "metadata_conflicts": [],
+      "study_links": [],
+      "integrity_status": "unconfirmed",
+      "status_sources": [],
+      "evidence_type": "publication_metadata",
+      "full_text_retrieved": false,
+      "work_id": "WORK-619a378224304375f8b3",
+      "record_id": "WORK-619a378224304375f8b3",
+      "provenance": [
+        {
+          "provider": "crossref",
+          "source_record_url": "https://doi.org/10.1093/nar/gkv007",
+          "retrieved_at": "2026-12-06T16:35:10.274258+00:00",
+          "origin": "live",
+          "raw_payload_hash": "6a690a21936f503ffc2522aeb203777088912fb26ea0598e5ff100a486e4df5c",
+          "fields": [
+            "year",
+            "doi",
+            "doi_original",
+            "access_level",
+            "record_type",
+            "title",
+            "publication_type",
+            "open_access_status",
+            "source_database",
+            "source_record_url",
+            "retrieved_at",
+            "origin",
+            "raw_payload_hash",
+            "integrity_status",
+            "evidence_type",
+            "full_text_retrieved",
+            "work_id",
+            "record_id"
+          ]
+        }
+      ],
+      "query_run_id": "saved-example-2026-12-06",
+      "original_origin": "live"
+    },
+    {
+      "year": null,
+      "published_date": "2008-09-18",
+      "journal_or_registry": "ClinicalTrials.gov",
+      "doi": null,
+      "doi_original": null,
+      "pmid": null,
+      "pmcid": null,
+      "nct_id": "NCT00755794",
+      "abstract": null,
+      "study_design": "INTERVENTIONAL",
+      "results_available": false,
+      "license": null,
+      "access_level": "metadata",
+      "availability_checked_at": null,
+      "study_id": "NCT00755794",
+      "study_status": "COMPLETED",
+      "phase": [
+        "PHASE3"
+      ],
+      "enrollment": {
+        "count": 800,
+        "type": "ACTUAL"
+      },
+      "eligibility_summary": null,
+      "last_updated": "2024-06-07",
+      "results_url": null,
+      "record_type": "trial",
+      "title": "The Singulair® add-on Study Effectiveness of Adding Montelukast to Inhaled Corticosteroids in Adult Subjects With Uncontrolled Asthma (0476-384)",
+      "authors": [],
+      "publication_type": [
+        "Trial registration"
+      ],
+      "conditions": [
+        "Asthma"
+      ],
+      "interventions": [
+        {
+          "name": "montelukast sodium",
+          "type": "DRUG"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "primaryOutcomes",
+          "measure": "To describe the percentage of patients with asthma who will be controlled after 8 weeks of treatment with montelukast used in combination with inhaled corticosteroids",
+          "timeFrame": "8 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "To evaluate the safety and tolerability of montelukast",
+          "timeFrame": "8 weeks"
+        }
+      ],
+      "open_access_status": "unknown",
+      "source_database": "clinical_trials",
+      "source_record_url": "https://clinicaltrials.gov/study/NCT00755794",
+      "retrieved_at": "2026-12-06T16:33:48.073843+00:00",
+      "origin": "saved_example",
+      "raw_payload_hash": "614421ae14a2cd03f01c331962bc036597e731003d64008ef487d0e3da942e18",
+      "metadata_conflicts": [],
+      "study_links": [],
+      "integrity_status": "unconfirmed",
+      "status_sources": [],
+      "evidence_type": "trial_registry",
+      "full_text_retrieved": false,
+      "start_date": {
+        "date": "2006-06"
+      },
+      "completion_date": {
+        "date": "2007-09",
+        "type": "ACTUAL"
+      },
+      "work_id": "WORK-044843d6c609b89c84fa",
+      "record_id": "WORK-044843d6c609b89c84fa",
+      "provenance": [
+        {
+          "provider": "clinical_trials",
+          "source_record_url": "https://clinicaltrials.gov/study/NCT00755794",
+          "retrieved_at": "2026-12-06T16:33:48.073843+00:00",
+          "origin": "live",
+          "raw_payload_hash": "614421ae14a2cd03f01c331962bc036597e731003d64008ef487d0e3da942e18",
+          "fields": [
+            "published_date",
+            "journal_or_registry",
+            "nct_id",
+            "abstract",
+            "study_design",
+            "results_available",
+            "access_level",
+            "study_id",
+            "study_status",
+            "phase",
+            "enrollment",
+            "eligibility_summary",
+            "last_updated",
+            "record_type",
+            "title",
+            "publication_type",
+            "conditions",
+            "interventions",
+            "outcomes",
+            "open_access_status",
+            "source_database",
+            "source_record_url",
+            "retrieved_at",
+            "origin",
+            "raw_payload_hash",
+            "integrity_status",
+            "evidence_type",
+            "full_text_retrieved",
+            "start_date",
+            "completion_date",
+            "work_id",
+            "record_id"
+          ]
+        }
+      ],
+      "query_run_id": "saved-example-2026-12-06",
+      "original_origin": "live"
+    },
+    {
+      "year": null,
+      "published_date": "2014-06-18",
+      "journal_or_registry": "ClinicalTrials.gov",
+      "doi": null,
+      "doi_original": null,
+      "pmid": null,
+      "pmcid": null,
+      "nct_id": "NCT02169323",
+      "abstract": null,
+      "study_design": "INTERVENTIONAL",
+      "results_available": false,
+      "license": null,
+      "access_level": "metadata",
+      "availability_checked_at": null,
+      "study_id": "NCT02169323",
+      "study_status": "COMPLETED",
+      "phase": [
+        "PHASE4"
+      ],
+      "enrollment": {
+        "count": 43,
+        "type": "ACTUAL"
+      },
+      "eligibility_summary": null,
+      "last_updated": "2017-05-11",
+      "results_url": null,
+      "record_type": "trial",
+      "title": "Step-down of Inhaled Corticosteroids (ICS) in Non-eosinophilic Asthmatics",
+      "authors": [],
+      "publication_type": [
+        "Trial registration"
+      ],
+      "conditions": [
+        "Asthma"
+      ],
+      "interventions": [
+        {
+          "name": "Step-down",
+          "type": "OTHER"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "primaryOutcomes",
+          "measure": "Percentage of patients meeting the success criterion at each visit until the end of the study (corresponding to a discontinuation of the treatment by inhaled corticosteroids (ICS) for 6 months)",
+          "description": "The success criterion is defined at each visit as:\n\n\\- An Asthma Control Questionnaire (ACQ) score lower than 1.5 or a variation of the ACQ score from baseline smaller than 0.5\n\nAND\n\n\\- A number of severe exacerbations from the start of the step-down smaller or equal to the number of severe exacerbations in the previous year",
+          "timeFrame": "Up to 12 months to reach a 6 month stop of ICS"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the number of severe exacerbations, defined as use of systemic corticosteroids during at least 3 days or hospitalizations or emergency visits due to asthma with use of systemic corticosteroids",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the frequency of self-reported adverse event of inhaled therapy for asthma",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of treatment compliance measured by the Mediation Adherence Report Scale (MARS) and by pharmacy records",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the asthma control measured by the Asthma Control Questionnaire (ACQ)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the asthma control measured by the Asthma Control Test (ACT)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the asthma related quality of life by the mini-Asthma Quality of Life Questionnaire (miniAQLQ)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the Fractional Exhaled Nitric Oxide (FeNO)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of lung function measured by percentage of predicted Forced Expiratory Volume in 1 second (%FEV1)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of lung function measured by Forced Expiratory Volume in 1 second (FEV1) divided by Forced Vital Capacity (FVC)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of lung function measured by reversibility to Short Acting Beta2-Agonists (SABA)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of inflammatory blood markers : blood cell count, fibrinogen, C-Reactive Protein (CRP)",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of sputum markers of inflammation : rates of neutrophils, eosinophils, macrophages, lymphocytes, epithelial cells",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the number of moderate exacerbations, defined as the number of visits to an emergency room, the number of unscheduled doctor or pneumologist visits, and increases in reliever use",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Evolution of the score of ICQ-S (\"Inhaled Corticosteroids side-effect Questionnaire\")",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Check of the inhalation technique",
+          "timeFrame": "Every 3 months during the study (up to 15 months)"
+        }
+      ],
+      "open_access_status": "unknown",
+      "source_database": "clinical_trials",
+      "source_record_url": "https://clinicaltrials.gov/study/NCT02169323",
+      "retrieved_at": "2026-12-06T16:33:48.073843+00:00",
+      "origin": "saved_example",
+      "raw_payload_hash": "d727c14143e9258c2b41e032d8551d25c1389e6cbc39cbafd47d7e0b5c2425c6",
+      "metadata_conflicts": [],
+      "study_links": [],
+      "integrity_status": "unconfirmed",
+      "status_sources": [],
+      "evidence_type": "trial_registry",
+      "full_text_retrieved": false,
+      "start_date": {
+        "date": "2014-06"
+      },
+      "completion_date": {
+        "date": "2017-02-27",
+        "type": "ACTUAL"
+      },
+      "work_id": "WORK-6f2eecac7c30c2b8da25",
+      "record_id": "WORK-6f2eecac7c30c2b8da25",
+      "provenance": [
+        {
+          "provider": "clinical_trials",
+          "source_record_url": "https://clinicaltrials.gov/study/NCT02169323",
+          "retrieved_at": "2026-12-06T16:33:48.073843+00:00",
+          "origin": "live",
+          "raw_payload_hash": "d727c14143e9258c2b41e032d8551d25c1389e6cbc39cbafd47d7e0b5c2425c6",
+          "fields": [
+            "published_date",
+            "journal_or_registry",
+            "nct_id",
+            "abstract",
+            "study_design",
+            "results_available",
+            "access_level",
+            "study_id",
+            "study_status",
+            "phase",
+            "enrollment",
+            "eligibility_summary",
+            "last_updated",
+            "record_type",
+            "title",
+            "publication_type",
+            "conditions",
+            "interventions",
+            "outcomes",
+            "open_access_status",
+            "source_database",
+            "source_record_url",
+            "retrieved_at",
+            "origin",
+            "raw_payload_hash",
+            "integrity_status",
+            "evidence_type",
+            "full_text_retrieved",
+            "start_date",
+            "completion_date",
+            "work_id",
+            "record_id"
+          ]
+        }
+      ],
+      "query_run_id": "saved-example-2026-12-06",
+      "original_origin": "live"
+    },
+    {
+      "year": null,
+      "published_date": "2021-10-27",
+      "journal_or_registry": "ClinicalTrials.gov",
+      "doi": null,
+      "doi_original": null,
+      "pmid": null,
+      "pmcid": null,
+      "nct_id": "NCT05111262",
+      "abstract": null,
+      "study_design": "INTERVENTIONAL",
+      "results_available": false,
+      "license": null,
+      "access_level": "metadata",
+      "availability_checked_at": null,
+      "study_id": "NCT05111262",
+      "study_status": "ACTIVE_NOT_RECRUITING",
+      "phase": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "enrollment": {
+        "count": 60,
+        "type": "ESTIMATED"
+      },
+      "eligibility_summary": null,
+      "last_updated": "2026-08-19",
+      "results_url": null,
+      "record_type": "trial",
+      "title": "Symptom-driven ICS/LABA Therapy for Patients With Asthma Non-adherent to Daily Maintenance Inhalers",
+      "authors": [],
+      "publication_type": [
+        "Trial registration"
+      ],
+      "conditions": [
+        "Asthma",
+        "Nonadherence, Medication"
+      ],
+      "interventions": [
+        {
+          "name": "Adherence to symptom driven budesonide/formoterol as compared to adherence to maintenance ICS and symptom-driven SABA",
+          "type": "DRUG"
+        }
+      ],
+      "outcomes": [
+        {
+          "kind": "primaryOutcomes",
+          "measure": "Adherence to inhaler strategy delineated using an electronic inhaler sensor",
+          "description": "The primary outcome will be adherence with an inhaler management strategy delineated using the Adherium inhaler sensor and smartphone application as compared between groups. Adherence to the treatment strategy for the maintenance ICS inhaler group will be calculated as the proportion of maintenance ICS actuations per prescription recommendation. Adherence for the symptom-based ICS treatment strategy will be calculated as the proportion of ICS/LABA actuations per recommendation based on self-report of symptoms (definition: ICS/LABA inhaler actuation during a day or night period divided by a period wherein a patient identified symptoms as \\>1 on REDCap-delivered smartphone questionnaire).",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Number of asthma exacerbations",
+          "description": "Frequency of study-defined asthma exacerbations between groups (adjusted for time on treatment). Asthma exacerbations will be defined as an urgent medical visit for asthma symptoms, prescription of oral corticosteroids for asthma symptoms, or high use of a rescue inhaler (\\>16 actuations of SABA or \\>8 actuations of ICS/LABA within 24 hours on two consecutive days as assessed via the Adherium device).",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Time to asthma exacerbation",
+          "description": "Time to first exacerbation between groups. Asthma exacerbations will be defined as an urgent medical visit for asthma symptoms, prescription of oral corticosteroids for asthma symptoms, or high use of a rescue inhaler (\\>16 actuations of SABA or \\>8 actuations of ICS/LABA within 24 hours on two consecutive days as assessed via the Adherium device).",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "ICS exposure",
+          "description": "Converted cumulative dose of ICS between groups.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Adverse and serious adverse events",
+          "description": "Occurrence of any severe and non-severe adverse events between groups.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Change in Asthma Control Questionnaire (ACQ)",
+          "description": "Change in Asthma Control Questionnaire (ACQ) from baseline to the final study visit.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Change in asthma control test (ACT)",
+          "description": "Change in Asthma Control Test (ACT) from baseline to the final study visit.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Change in Asthma Quality of Life Questionnaire (AQLQ)",
+          "description": "Change in Asthma Quality of Life Questionnaire (AQLQ) from baseline to the final study visit.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Change in Medication Adherence Reporting Scale for Asthma (MARS-A) questionnaire",
+          "description": "Change in Medication Adherence Reporting Scale for Asthma (MARS-A) questionnaire from baseline to the final study visit.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Change in IQVIA Treatment Satisfaction Questionnaire for Medication (TSQM)",
+          "description": "Change in IQVIA Treatment Satisfaction Questionnaire for Medication (TSQM) from baseline to the final study visit.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Change in The Knowledge, Attitude, and Self-Efficacy Asthma Questionnaire (KASEAQ)",
+          "description": "Change in The Knowledge, Attitude, and Self-Efficacy Asthma Questionnaire (KASEAQ) from baseline to the final study visit.",
+          "timeFrame": "24 weeks"
+        },
+        {
+          "kind": "secondaryOutcomes",
+          "measure": "Change in Feeling of Satisfaction with Inhaler (FSI-10) questionnaire",
+          "description": "Change in Feeling of Satisfaction with Inhaler (FSI-10) questionnaire from baseline to the final study visit.",
+          "timeFrame": "24 weeks"
+        }
+      ],
+      "open_access_status": "unknown",
+      "source_database": "clinical_trials",
+      "source_record_url": "https://clinicaltrials.gov/study/NCT05111262",
+      "retrieved_at": "2026-12-06T16:33:48.073843+00:00",
+      "origin": "saved_example",
+      "raw_payload_hash": "f768fd763ba9411095710c1089f17fd143cc43ec5b1c71356d0f7712eb3e1f61",
+      "metadata_conflicts": [],
+      "study_links": [],
+      "integrity_status": "unconfirmed",
+      "status_sources": [],
+      "evidence_type": "trial_registry",
+      "full_text_retrieved": false,
+      "start_date": {
+        "date": "2021-12-16",
+        "type": "ACTUAL"
+      },
+      "completion_date": {
+        "date": "2028-11-30",
+        "type": "ESTIMATED"
+      },
+      "work_id": "WORK-2f2302525a0ac03babb1",
+      "record_id": "WORK-2f2302525a0ac03babb1",
+      "provenance": [
+        {
+          "provider": "clinical_trials",
+          "source_record_url": "https://clinicaltrials.gov/study/NCT05111262",
+          "retrieved_at": "2026-12-06T16:33:48.073843+00:00",
+          "origin": "live",
+          "raw_payload_hash": "f768fd763ba9411095710c1089f17fd143cc43ec5b1c71356d0f7712eb3e1f61",
+          "fields": [
+            "published_date",
+            "journal_or_registry",
+            "nct_id",
+            "abstract",
+            "study_design",
+            "results_available",
+            "access_level",
+            "study_id",
+            "study_status",
+            "phase",
+            "enrollment",
+            "eligibility_summary",
+            "last_updated",
+            "record_type",
+            "title",
+            "publication_type",
+            "conditions",
+            "interventions",
+            "outcomes",
+            "open_access_status",
+            "source_database",
+            "source_record_url",
+            "retrieved_at",
+            "origin",
+            "raw_payload_hash",
+            "integrity_status",
+            "evidence_type",
+            "full_text_retrieved",
+            "start_date",
+            "completion_date",
+            "work_id",
+            "record_id"
+          ]
+        }
+      ],
+      "query_run_id": "saved-example-2026-12-06",
+      "original_origin": "live"
+    }
+  ],
+  "excluded_records": [],
+  "deduplication_links": [],
+  "limitations": [
+    "Curated metadata from actual public API checks. The limma methods reference is a separate known-DOI lookup, not an asthma query hit.",
+    "Four records retained for the saved example; counts describe the original source calls. Opening this example makes no new external request.",
+    "Search covers the named providers, concepts, filters and bounded pages only. It is not all medical research.",
+    "Metadata and abstracts are untrusted source text. No clinical recommendation or pooled treatment comparison is produced.",
+    "Registry plans and study status are not trial results. Missing information remains unknown.",
+    "Crossref verifies deposited bibliography, not study claims. Only three shortlisted DOIs are checked per run.",
+    "Integrity screening uses returned publication types and Crossref update notices only. Retraction Watch is not installed.",
+    "No full text is downloaded. Open-access flags and links do not grant redistribution rights.",
+    "No synthesis model or automated evidence grading. Randomization is not inferred from titles.",
+    "Concepts are editable literal phrases. Automatic MeSH/RxNorm expansion is not enabled.",
+    "Broad search omits intervention/comparator/outcome/population concepts. Both branches retain the selected publication filters.",
+    "Registry search applies condition and intervention only. Publication date, language and article-type filters do not apply to trial registrations.",
+    "Only general public research concepts may be sent to external providers.",
+    "PubMed requires NCBI_CONTACT_EMAIL with the registered project contact."
+  ],
+  "request_log": [
+    {
+      "provider": "clinical_trials",
+      "endpoint": "studies",
+      "parameters": {
+        "query.cond": "\"asthma\"",
+        "query.intr": "\"inhaled corticosteroids\"",
+        "format": "json",
+        "pageSize": 5,
+        "countTotal": "true"
+      },
+      "at": "2026-12-06T16:33:48.073805+00:00",
+      "origin": "live",
+      "http_status": 200,
+      "error_code": null,
+      "cached_retrieved_at": null
+    },
+    {
+      "provider": "clinical_trials",
+      "endpoint": "studies",
+      "parameters": {
+        "query.cond": "\"asthma\"",
+        "query.intr": "\"inhaled corticosteroids\"",
+        "format": "json",
+        "pageSize": 5,
+        "countTotal": "true",
+        "pageToken": "ZVNj7o2Elu8o3lp9BM2puL7umpOQJJxrZPem2_g"
+      },
+      "at": "2026-12-06T16:33:48.860237+00:00",
+      "origin": "live",
+      "http_status": 200,
+      "error_code": null,
+      "cached_retrieved_at": null
+    },
+    {
+      "provider": "europe_pmc",
+      "endpoint": "search",
+      "parameters": {
+        "query": "(TITLE_ABS:\"asthma\" OR MESH:\"asthma\") AND (TITLE_ABS:\"inhaled corticosteroids\")",
+        "format": "json",
+        "resultType": "core",
+        "pageSize": 5,
+        "cursorMark": "*"
+      },
+      "at": "2026-12-06T16:33:56.808705+00:00",
+      "origin": "live",
+      "http_status": null,
+      "error_code": "timeout",
+      "cached_retrieved_at": null
+    }
+  ],
+  "call_counts": {
+    "europe_pmc": 1,
+    "pubmed": 0,
+    "clinical_trials": 2,
+    "crossref": 0
+  },
+  "untrusted_content": true,
+  "llm_used": false,
+  "integrity_checks": [
+    "Source publication types",
+    "Crossref deposited updates (shortlist only)"
+  ],
+  "omitted_providers": [
+    "OpenAlex",
+    "Semantic Scholar",
+    "MeSH/RxNorm lookup",
+    "PMC ID Converter",
+    "Unpaywall",
+    "Retraction Watch dataset",
+    "OpenCitations",
+    "Repository and regulatory extensions"
+  ],
+  "example": true,
+  "example_description": "Curated metadata from actual public API checks. The limma methods reference is a separate known-DOI lookup, not an asthma query hit."
+}

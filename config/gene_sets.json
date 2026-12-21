@@ -1,0 +1,9 @@
+{
+  "version": "synthetic-teaching-sets-v1",
+  "synthetic": true,
+  "sets": {
+    "Simulated epithelial response": ["POSTN", "CLCA1", "SERPINB2", "IL13", "CCL26", "DPP4", "ALOX15", "CST1", "CPA3", "TPSAB1"],
+    "Simulated inverse response": ["SCGB1A1", "KRT5", "KRT14", "FOXJ1", "MUC5B", "GENE001", "GENE002", "GENE003", "GENE004", "GENE005"],
+    "Simulated background control": ["GENE040", "GENE050", "GENE060", "GENE070", "GENE080", "GENE090", "GENE100", "GENE110", "GENE120", "GENE130"]
+  }
+}

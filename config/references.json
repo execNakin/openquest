@@ -1,0 +1,7 @@
+[
+  {"id":"REF-LIMMA","title":"limma powers differential expression analyses for RNA-sequencing and microarray studies","doi":"10.1093/nar/gkv007","pmid":"25605792","year":2015,"url":"https://europepmc.org/article/MED/25605792","status":"Metadata verified with Europe PMC on 2026-12-06; intended future adapter, not the current engine"},
+  {"id":"REF-BH","title":"Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing","doi":"10.1111/j.2517-6161.1995.tb02031.x","year":1995,"url":"https://doi.org/10.1111/j.2517-6161.1995.tb02031.x","status":"Method reference supplied in proposal; not independently retrieved in this session"},
+  {"id":"REF-GSEA","title":"Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles","doi":"10.1073/pnas.0507477102","year":2005,"url":"https://doi.org/10.1073/pnas.0507477102","status":"Method reference supplied in proposal; current exploratory implementation is not full GSEA"},
+  {"id":"GEO-GSE67472","title":"GSE67472 — proposed discovery cohort","url":"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE67472","status":"Planned; not downloaded or admitted"},
+  {"id":"GEO-GSE4302","title":"GSE4302 — proposed independent validation cohort","url":"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4302","status":"Planned; independence and baseline sample exclusions require audit"}
+]
