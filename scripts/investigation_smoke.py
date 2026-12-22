@@ -223,9 +223,11 @@ def choose(context):
                     "index": index,
                     "section": {
                         "kind": kind,
-                        "text": evidence[min(index, len(evidence) - 1)]["quote"]
-                        if kind == "source_facts"
-                        else prose * (24 if index == 3 else 3),
+                        **(
+                            {}
+                            if kind == "source_facts"
+                            else {"text": prose * (24 if index == 3 else 3)}
+                        ),
                         "citations": [citation] if kind != "limitations" else [],
                     },
                 },
@@ -237,7 +239,7 @@ def choose(context):
             {
                 "title": "Synthetic contract acceptance report",
                 "sections": [
-                    {"kind": "source_facts", "text": evidence[0]["quote"], "citations": ["E1"]},
+                    {"kind": "source_facts", "citations": ["E1"]},
                     {
                         "kind": "synthesis",
                         "text": "Synthetic context illustrates limitations only.",
@@ -671,6 +673,10 @@ def main():
             for s in saved_searches
         ]
         request(f"/api/investigations/{medical_id}/events?after=999999", expected=409)
+        request(
+            "/api/investigations/00000000-0000-4000-8000-000000000001/events",
+            expected=404,
+        )
         report["live_roles"] = sorted(roles)
         check("Automatic SSE history contains actual tool results and all four recorded roles")
         value = detail(identity)

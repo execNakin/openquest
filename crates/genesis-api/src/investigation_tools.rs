@@ -57,14 +57,15 @@ pub fn catalog(state: &State) -> Value {
     for k in ["assumptions", "feasibility", "risks", "falsifiers"] {
         idea.push((k, strings()));
     }
-    let section = object(&[
-        (
-            "kind",
-            json!({"enum":["source_facts","synthesis","speculative_ideas","proposed_experiments","limitations"]}),
-        ),
-        ("text", string()),
-        ("citations", strings()),
-    ]);
+    let section = json!({
+        "type":"object", "additionalProperties":false,
+        "required":["kind","citations"],
+        "properties":{
+            "kind":{"enum":["source_facts","synthesis","speculative_ideas","proposed_experiments","limitations"]},
+            "text":{"type":"string","minLength":3,"maxLength":12000},
+            "citations":strings()
+        }
+    });
     let plan = object(&[
         (
             "branches",
@@ -157,7 +158,7 @@ pub fn catalog(state: &State) -> Value {
         ),
         (
             "write_report",
-            "Save a structured draft or full report. For a detailed report prefer write_report_section over multiple calls. Completion and download require all five section kinds; source_facts text equals exactly one cited quote. All other sections except limitations cite evidence IDs. Do not introduce uncited references.",
+            "Save a structured draft or full report. For source_facts, provide exactly one saved evidence ID in citations and omit text; the server copies that evidence's saved quote. For all other sections, provide text. For a detailed report prefer write_report_section. Completion requires all five section kinds. All non-limitations sections cite saved evidence IDs. Do not introduce uncited references.",
             object(&[
                 ("title", string()),
                 (
@@ -168,7 +169,7 @@ pub fn catalog(state: &State) -> Value {
         ),
         (
             "write_report_section",
-            "Build or expand a detailed report across calls. Use index equal to current section count to append, or an existing index to replace. Each section is citation-checked atomically. Drafts can lack other required kinds; finish requires all five. Maximum 100 sections, 12000 Unicode characters per section.",
+            "Build or expand a detailed report across calls. For source_facts provide exactly one saved evidence ID in citations and omit text; the server copies its saved quote. Other kinds require text. Use index equal to current section count to append, or an existing index to replace. Each section is citation-checked atomically. Drafts can lack other required kinds; finish requires all five. Maximum 100 sections, 12000 Unicode characters per section.",
             object(&[
                 ("title", string()),
                 ("index", integer()),

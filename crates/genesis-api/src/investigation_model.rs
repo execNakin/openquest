@@ -150,6 +150,52 @@ pub struct Section {
     pub text: String,
     pub citations: Vec<String>,
 }
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SectionInput {
+    kind: String,
+    #[serde(default)]
+    text: Option<String>,
+    citations: Vec<String>,
+}
+
+fn materialize_section(state: &State, input: SectionInput) -> Result<Section> {
+    if input.kind == "source_facts" {
+        ensure!(
+            input.citations.len() == 1,
+            "Source facts require exactly one saved evidence ID"
+        );
+        let evidence_id = &input.citations[0];
+        let evidence = state
+            .evidence
+            .iter()
+            .find(|e| &e.id == evidence_id)
+            .ok_or_else(|| {
+                if state
+                    .sources
+                    .iter()
+                    .any(|s| s["record_id"].as_str() == Some(evidence_id.as_str()))
+                {
+                    anyhow::anyhow!("Source facts citation is a source ID; use a saved evidence ID")
+                } else {
+                    anyhow::anyhow!("Source facts citation does not identify saved evidence")
+                }
+            })?;
+        // The stored quote is authoritative. Any model-supplied text is ignored and
+        // never needs to be persisted in an action rejection or report draft.
+        return Ok(Section {
+            kind: input.kind,
+            text: evidence.quote.clone(),
+            citations: input.citations,
+        });
+    }
+    let text = input.text.context("Report section text is required")?;
+    Ok(Section {
+        kind: input.kind,
+        text,
+        citations: input.citations,
+    })
+}
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Report {
@@ -865,7 +911,21 @@ pub fn apply(state: &mut State, tool: &str, arguments: Value, actor: &str) -> Re
             Ok(json!({"idea_id":input.idea_id,"status":"proposed_experiment","executed":false}))
         }
         "write_report" => {
-            let report = parse!(Report);
+            #[derive(Deserialize)]
+            #[serde(deny_unknown_fields)]
+            struct Input {
+                title: String,
+                sections: Vec<SectionInput>,
+            }
+            let input = parse!(Input);
+            let report = Report {
+                title: input.title,
+                sections: input
+                    .sections
+                    .into_iter()
+                    .map(|section| materialize_section(state, section))
+                    .collect::<Result<_>>()?,
+            };
             validate_report_draft(state, &report)?;
             state.report = Some(report);
             Ok(json!({"citation_audit":audit(state)}))
@@ -876,7 +936,7 @@ pub fn apply(state: &mut State, tool: &str, arguments: Value, actor: &str) -> Re
             struct Input {
                 title: String,
                 index: usize,
-                section: Section,
+                section: SectionInput,
             }
             let input = parse!(Input);
             let mut report = state.report.clone().unwrap_or(Report {
@@ -888,10 +948,11 @@ pub fn apply(state: &mut State, tool: &str, arguments: Value, actor: &str) -> Re
                 "Append at the next section index or replace an existing section"
             );
             report.title = input.title;
+            let section = materialize_section(state, input.section)?;
             if input.index == report.sections.len() {
-                report.sections.push(input.section);
+                report.sections.push(section);
             } else {
-                report.sections[input.index] = input.section;
+                report.sections[input.index] = section;
             }
             validate_report_draft(state, &report)?;
             let section_count = report.sections.len();
@@ -1210,6 +1271,71 @@ pub(crate) mod tests {
     }
     pub fn evidence(s: &mut State, id: &str, n: usize, relation: &str) {
         apply(s,"record_evidence",json!({"id":id,"source_id":s.sources[n]["record_id"],"locator":"abstract","quote":"measurements vary with conditions","claim":"Context-dependent measurement is a research question, not a validated outcome.","relation":relation,"limitations":"Synthetic test source only","uncertainty":"Generalization has not been assessed"}),"user").unwrap();
+    }
+    #[test]
+    fn source_facts_are_materialized_from_owned_saved_evidence() {
+        let mut s = searched();
+        evidence(&mut s, "E1", 0, "support");
+        s.evidence[0].quote = "  Καλημέρα, 世界\nexact quote — café  ".into();
+        s.sources[0]["abstract"] = s.evidence[0].quote.clone().into();
+        evidence(&mut s, "E2", 1, "conflict");
+        let other_quote = s.evidence[1].quote.clone();
+        let section = materialize_section(
+            &s,
+            serde_json::from_value(json!({
+                "kind":"source_facts", "citations":["E1"],
+                "text":other_quote
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(section.text, s.evidence[0].quote);
+        assert_ne!(section.text, s.evidence[1].quote);
+        assert_eq!(section.citations, ["E1"]);
+        validate_report_draft(
+            &s,
+            &Report {
+                title: "Evidence record".into(),
+                sections: vec![section],
+            },
+        )
+        .unwrap();
+    }
+    #[test]
+    fn source_facts_reject_source_ids_multiple_ids_and_unknown_evidence() {
+        let mut s = searched();
+        evidence(&mut s, "E1", 0, "support");
+        let source_id = s.sources[0]["record_id"].as_str().unwrap();
+        for ids in [vec![source_id], vec!["E1", "E2"], vec!["missing"]] {
+            let error = materialize_section(
+                &s,
+                serde_json::from_value(json!({"kind":"source_facts","citations":ids})).unwrap(),
+            )
+            .unwrap_err()
+            .to_string();
+            assert!(!error.contains(&s.evidence[0].quote));
+        }
+        let error = materialize_section(
+            &s,
+            serde_json::from_value(json!({"kind":"source_facts","citations":[source_id]})).unwrap(),
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(error.contains("source ID"));
+        assert!(!error.contains(source_id));
+    }
+    #[test]
+    fn failed_source_fact_materialization_does_not_create_a_report_section() {
+        let mut s = searched();
+        evidence(&mut s, "E1", 0, "support");
+        let result = apply(
+            &mut s,
+            "write_report_section",
+            json!({"title":"Draft","index":0,"section":{"kind":"source_facts","citations":["WORK-unknown"]}}),
+            "model",
+        );
+        assert!(result.is_err());
+        assert!(s.report.is_none());
     }
     pub fn idea(id: &str) -> Value {
         json!({"id":id,"title":format!("Synthetic alternative {id}"),"evidence_ids":["E1","E2"],"reasoning_bridge":"Context variation suggests a proposed controlled comparison; it does not establish a benefit.","assumptions":["Measurements can be compared"],"novelty":"Preliminary idea only; novelty has not been established","feasibility":["Can instruments be calibrated?"],"risks":["Small samples may be unrepresentative"],"falsifiers":["No difference under controlled conditions"]})

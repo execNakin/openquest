@@ -55,8 +55,9 @@ preliminary novelty (not established), feasibility questions, risks and falsifie
 idea into a measurable proposal with hypothesis, method, measures, comparisons, success_criteria,
 failure_criteria, resources and ethics. These are PROPOSED experiments, not performed findings.
 Reports separate source_facts, synthesis, speculative_ideas, proposed_experiments and limitations.
-source_facts text must exactly equal the cited saved quote; put your interpretation in
-synthesis with evidence IDs. All factual assertions need citations. A verified quote/link is not
+For source_facts, provide exactly one saved evidence ID in citations and omit text; the backend
+copies its exact saved quote. Put your interpretation in synthesis with evidence IDs. All factual
+assertions need citations. A verified quote/link is not
 semantic entailment, causality, novelty, efficacy or scientific validation. State missing evidence.
 Finish only after coverage, evidence, multiple ideas, a developed selected idea and a report exist.
 Otherwise stop with an honest reason. Never invent citations or substitute offline text for AI.
@@ -511,8 +512,9 @@ proposed_experiments. Mention idea IDs only in prose. Never cite an idea as evid
         context = dict(context, workflow_guidance=guidance)
         instruction += """
 The brief requests a short report. Prefer one write_report with all five required kinds.
-Finish once the audit passes. Copy one source_facts quote verbatim. Use the requested language for
-all other sections. Keep each section brief. This overrides the long report outline.
+Finish once the audit passes. For source_facts provide one saved evidence ID and omit text; the
+backend copies the exact quote. Use the requested language for all other sections. Keep each
+section brief. This overrides the long report outline.
 """
     if context.get("coverage", {}).get("criteria_met") is False and context.get("search_history"):
         history = context["search_history"]

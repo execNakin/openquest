@@ -43,6 +43,31 @@ pub(crate) fn load(app: &App, id: &str) -> ApiResult<Record> {
 fn directory(app: &App, id: &str) -> PathBuf {
     app.root.join("runtime/investigations").join(id)
 }
+fn redact_source_fact_text(value: &mut Value) {
+    match value {
+        Value::Array(items) => items.iter_mut().for_each(redact_source_fact_text),
+        Value::Object(fields) => {
+            if fields.get("kind").and_then(Value::as_str) == Some("source_facts") {
+                fields.remove("text");
+            }
+            fields.values_mut().for_each(redact_source_fact_text);
+        }
+        _ => {}
+    }
+}
+fn safe_report_action_args(tool: &str, mut args: Value) -> Value {
+    if matches!(tool, "write_report" | "write_report_section") {
+        redact_source_fact_text(&mut args);
+    }
+    args
+}
+fn next_invalid_action_streak(current: u8, accepted: bool) -> u8 {
+    if accepted {
+        0
+    } else {
+        current.saturating_add(1)
+    }
+}
 pub fn capabilities() -> Value {
     json!({"adapters":[
         {"id":"openaire","name":"OpenAIRE Graph","scope":"Multidisciplinary publication metadata","credentials":false},
@@ -277,12 +302,13 @@ fn denied(
     args: Value,
     error: &str,
 ) -> Result<Record> {
+    let logged_args = safe_report_action_args(tool, args);
     app.store.edit_investigation(
         id,
         None,
         actor,
         "action_rejected",
-        json!({"tool":tool,"arguments":args}),
+        json!({"tool":tool,"arguments":logged_args}),
         |s| {
             s.usage.actions += 1;
             Ok(json!({"tool":tool,"accepted":false,"error":error}))
@@ -477,15 +503,21 @@ async fn execute_action(app: &App, id: &str, actor: &str, tool: &str, args: Valu
             }
         })?;
     } else {
-        app.store
-            .edit_investigation(id, Some(row.revision), actor, tool, args.clone(), |s| {
+        app.store.edit_investigation(
+            id,
+            Some(row.revision),
+            actor,
+            tool,
+            safe_report_action_args(tool, args.clone()),
+            |s| {
                 active_action(s)?;
                 if actor == "model" {
                     team::check_decision(s, tool, &args)?;
                 }
                 s.usage.actions += 1;
                 model::apply(s, tool, args, actor)
-            })?;
+            },
+        )?;
     }
     Ok(())
 }
@@ -564,6 +596,8 @@ async fn agent(app: &App, id: &str) -> Result<()> {
             Ok(result) => {
                 let decision = result["decision"].clone();
                 let validation_error = result["validation_error"].as_str().map(str::to_owned);
+                let mut safe_result = result.clone();
+                redact_source_fact_text(&mut safe_result);
                 app.store.edit_investigation(
                     id,
                     None,
@@ -578,7 +612,7 @@ async fn agent(app: &App, id: &str) -> Result<()> {
                         } else {
                             s.usage.unknown_usage += 1
                         }
-                        Ok(result)
+                        Ok(safe_result)
                     },
                 )?;
                 (decision, validation_error)
@@ -634,14 +668,14 @@ async fn agent(app: &App, id: &str) -> Result<()> {
         };
         if let Err(e) = outcome {
             denied(app, id, "model", tool, args, &e.to_string())?;
-            failures += 1;
+            failures = next_invalid_action_streak(failures, false);
             if failures >= 3 {
                 anyhow::bail!(
                     "Three consecutive invalid actions; revise the plan or evidence before recovery"
                 )
             }
         } else {
-            failures = 0;
+            failures = next_invalid_action_streak(failures, true);
             team::acknowledge(app, id, &row.state, tool, &args, &decision["summary"])?;
         }
         // Keep the actual tool observation in last_observation; account time separately below.
@@ -981,4 +1015,41 @@ pub async fn report(State(app): State<App>, Path(id): Path<String>) -> ApiResult
         report,
     )
         .into_response())
+}
+
+#[cfg(test)]
+mod reporter_safety_tests {
+    use super::*;
+
+    #[test]
+    fn rejected_report_arguments_never_persist_source_quote_text() {
+        let args = json!({"title":"Draft","index":0,"section":{
+            "kind":"source_facts","citations":["E1"],"text":"private quote Ω"
+        }});
+        let logged = safe_report_action_args("write_report_section", args);
+        assert!(logged["section"].get("text").is_none());
+        assert!(!logged.to_string().contains("private quote Ω"));
+    }
+
+    #[test]
+    fn model_response_history_redacts_source_fact_quotes_recursively() {
+        let mut response = json!({"decision":{"tool":"write_report_section","arguments":{
+            "section":{"kind":"source_facts","citations":["E1"],"text":"secret quote"}
+        }}});
+        redact_source_fact_text(&mut response);
+        assert!(!response.to_string().contains("secret quote"));
+        assert_eq!(
+            response["decision"]["arguments"]["section"]["citations"][0],
+            "E1"
+        );
+    }
+
+    #[test]
+    fn invalid_action_streak_stops_at_three_and_success_resets_it() {
+        let streak = next_invalid_action_streak(0, false);
+        let streak = next_invalid_action_streak(streak, false);
+        let streak = next_invalid_action_streak(streak, false);
+        assert_eq!(streak, 3);
+        assert_eq!(next_invalid_action_streak(streak, true), 0);
+    }
 }
