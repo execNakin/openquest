@@ -217,7 +217,13 @@ def request_model(
         body = {"model": model, "input": messages, "max_output_tokens": response_tokens}
         if structured:
             body.update(text={"format": {"type": "json_object"}}, reasoning={"effort": "low"})
-    elif structured:
+    elif structured and not (
+        base.rstrip("/") == "https://integrate.api.nvidia.com/v1"
+        and model == "nvidia/nemotron-3-ultra-550b-a55b"
+    ):
+        # NVIDIA's Nemotron Ultra Chat Completions endpoint documents no
+        # response_format parameter. Keep JSON-only prompting and local action
+        # validation, but do not send this unsupported OpenAI extension.
         body["response_format"] = {"type": "json_object"}
     if (
         api == "chat_completions"
@@ -262,6 +268,12 @@ def request_model(
                 "provider_http_error",
                 f"Live AI provider returned HTTP {code}. Check provider availability before "
                 "explicitly continuing supported work. No offline fallback was used.",
+            ) from None
+        if code in (400, 422):
+            raise GateError(
+                "provider_request_rejected",
+                f"LLM provider rejected the request (HTTP {code}). Check model, endpoint, "
+                "and request-parameter compatibility. Provider response bodies are not stored.",
             ) from None
         raise GateError("provider_http_error", f"LLM provider returned HTTP {code}") from None
     except (URLError, TimeoutError):

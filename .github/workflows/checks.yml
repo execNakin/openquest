@@ -23,7 +23,7 @@ jobs:
       - run: cargo build --locked --release
       - run: uv run --no-sync python scripts/deployment_smoke.py
       - run: find web -name '*.js' -print0 | xargs -0 -n1 node --check
-      - run: node -e "const c=require('./vercel.json'); if(c.framework!=='container') process.exit(1)"
+      - run: node -e "const c=require('./vercel.json'),s=c.services?.openquest;if(s?.root!=='.'||s.entrypoint!=='Dockerfile'||!c.rewrites?.some(r=>r.destination?.service==='openquest'))process.exit(1)"
   container:
     runs-on: ubuntu-latest
     steps:

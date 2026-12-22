@@ -1189,6 +1189,25 @@ pub(crate) mod tests {
         }
         s
     }
+    #[test]
+    fn successful_zero_result_search_counts_as_a_round_but_not_as_source_coverage() {
+        let mut s = state();
+        s.plan.min_rounds = 1;
+        s.plan.min_sources = 1;
+        let branch = s.plan.branches[0].clone();
+        let observation = merge_search(
+            &mut s,
+            json!({"provider":branch.provider,"query":branch.query,"records":[],"status":"ok","untrusted_content":true}),
+            &branch,
+        )
+        .unwrap();
+
+        assert_eq!(observation["coverage"]["successful_rounds"], 1);
+        assert_eq!(observation["coverage"]["included_sources"], 0);
+        assert_eq!(observation["coverage"]["criteria_met"], false);
+        assert!(s.sources.is_empty());
+        assert_eq!(s.searches[0]["records"].as_array().unwrap().len(), 0);
+    }
     pub fn evidence(s: &mut State, id: &str, n: usize, relation: &str) {
         apply(s,"record_evidence",json!({"id":id,"source_id":s.sources[n]["record_id"],"locator":"abstract","quote":"measurements vary with conditions","claim":"Context-dependent measurement is a research question, not a validated outcome.","relation":relation,"limitations":"Synthetic test source only","uncertainty":"Generalization has not been assessed"}),"user").unwrap();
     }

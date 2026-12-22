@@ -78,6 +78,52 @@ def test_nvidia_key_only_env_uses_default_provider(monkeypatch):
     assert text == "OK" and metadata["tokens"] == 3
 
 
+def test_nvidia_structured_investigation_omits_undocumented_response_format(monkeypatch):
+    for name in (
+        "GENESIS_LLM_BASE_URL",
+        "GENESIS_LLM_MODEL",
+        "GENESIS_LLM_API_KEY",
+        "GENESIS_LLM_API",
+        "GENESIS_LLM_STREAM",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-secret")
+
+    def respond(request, timeout):
+        assert request.full_url == "https://integrate.api.nvidia.com/v1/chat/completions"
+        assert timeout == 55
+        body = json.loads(request.data)
+        assert "response_format" not in body
+        assert body["model"] == "nvidia/nemotron-3-ultra-550b-a55b"
+        assert body["chat_template_kwargs"] == {"enable_thinking": True}
+        assert (body["temperature"], body["top_p"], body["max_tokens"], body["stream"]) == (
+            1.0,
+            0.95,
+            16384,
+            True,
+        )
+        chunk = {
+            "choices": [
+                {"delta": {"content": json.dumps({"tool": "stop"})}, "finish_reason": "stop"}
+            ]
+        }
+        return io.BytesIO(f"data: {json.dumps(chunk)}\n\ndata: [DONE]\n\n".encode())
+
+    monkeypatch.setattr(agents, "urlopen", respond)
+    text, metadata = agents.request_model(
+        [
+            {"role": "system", "content": "Return one JSON action."},
+            {"role": "user", "content": '{"agent":"Planner","tools":[]}'},
+        ],
+        chat_tokens=12000,
+        response_tokens=16000,
+        timeout_seconds=55,
+        structured=True,
+    )
+    assert json.loads(text) == {"tool": "stop"}
+    assert metadata["llm_used"] and metadata["streaming"]
+
+
 def test_live_access_denial_is_sanitized_and_never_becomes_offline(monkeypatch):
     configure(monkeypatch)
 
@@ -92,6 +138,27 @@ def test_live_access_denial_is_sanitized_and_never_becomes_offline(monkeypatch):
         agents.model_advice("HYPOTHESIS", {"PLAN": {}}, "live")
     assert error.value.code == "provider_access_denied"
     assert "401" in str(error.value) and "test-only-secret" not in str(error.value)
+
+
+def test_provider_request_rejection_is_sanitized_and_actionable(monkeypatch):
+    configure(monkeypatch)
+
+    def rejected(request, timeout):
+        raise HTTPError(
+            request.full_url,
+            400,
+            "invalid request",
+            {},
+            io.BytesIO(b"test-only-secret and echoed prompt"),
+        )
+
+    monkeypatch.setattr(agents, "urlopen", rejected)
+    with pytest.raises(GateError) as error:
+        agents.request_model([{"role": "user", "content": "Public synthetic topic"}])
+    assert error.value.code == "provider_request_rejected"
+    assert "400" in str(error.value) and "compatibility" in str(error.value)
+    assert "test-only-secret" not in str(error.value)
+    assert "echoed prompt" not in str(error.value)
 
 
 @pytest.mark.parametrize("failure", ["http", "network"])

@@ -747,6 +747,11 @@ def main():
                 ]
             actual = state["searches"][-1]
             assert actual["status"] == ("unavailable" if index == 0 else "ok"), actual
+            if index == 1:
+                assert actual["records"] == [] and state["sources"] == []
+                assert value["coverage"]["successful_rounds"] == 1
+                assert value["coverage"]["included_sources"] == 0
+                assert value["coverage"]["criteria_met"] is False
         source = next(s for s in value["investigation"]["state"]["sources"] if s.get("pmcid"))
         action(manual, "open_source", {"source_id": source["record_id"]}, 202)
         opened = wait(manual)["investigation"]["state"]

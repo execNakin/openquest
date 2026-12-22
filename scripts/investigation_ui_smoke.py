@@ -81,6 +81,13 @@ def main():
         evidence["screenshots"].append(name + ".png")
 
     def accessibility(name):
+        # Let finite entrance/transition animations finish before axe measures
+        # contrast; intermediate opacity blends can produce false violations.
+        wait(
+            "document.getAnimations()"
+            ".filter(a => a.effect?.getTiming().iterations !== Infinity)"
+            ".every(a => a.playState === 'finished')"
+        )
         result = browser("a11y", "--tags", "wcag2a,wcag2aa")
         evidence["accessibility"].append({"view": name, "result": result})
         assert not result["violations"], (name, result["violations"])
@@ -132,7 +139,7 @@ def main():
     try:
         browser("set", "viewport", "1440", "1000")
         browser("open", args.url + "/?ui=" + stamp)
-        wait("document.getElementById('engine-status').textContent.includes('เชื่อมต่อ')")
+        wait("document.getElementById('engine-status').textContent.includes('connected')")
         browser("snapshot", "-i")
         check(
             "English Simple is default; the medical brief and preserved extension are available",
@@ -158,14 +165,20 @@ def main():
             "document.getElementById('topic').value.includes('Synthetic UI fixture')",
         )
         browser("click", "#create-brief")
-        wait("!!document.querySelector('#plan-form') && location.hash.startsWith('#research/')")
+        wait(
+            "!!document.querySelector('#research-workspace .research-tabs') && "
+            "location.hash.startsWith('#research/')"
+        )
         identity = evaluate("location.hash.split('/')[1]")
         evidence["created_investigation"] = identity
         check(
-            "Starter plan has no model-response claim",
+            "Starter overview begins with no saved sources or evidence",
             "document.getElementById('research-workspace').innerText"
-            ".includes('No model response recorded')",
+            ".includes('0 sources') && document.getElementById('research-workspace')"
+            ".innerText.includes('0 evidence links')",
         )
+        browser("click", '.research-tabs a[href$="/plan"]')
+        wait("!!document.querySelector('#plan-form') && location.hash.endsWith('/plan')")
         browser("click", ".plan-budget > summary")
         check(
             "New plans expose 100 model rounds and the matching resource bounds",
@@ -194,11 +207,17 @@ def main():
             "!!document.querySelector('.query-attempt')"
         )
         check(
-            "Manual search keeps actual query and no-model label",
+            "Manual search keeps the exact query without adding a model response",
             "document.querySelector('.query-attempt code').innerText === "
             "'Synthetic urban cooling comparison' && "
-            "document.getElementById('research-workspace').innerText"
-            ".includes('No model response recorded')",
+            "!document.querySelector('.action-event[data-action=model_response]')",
+        )
+        check(
+            "Search flow distinguishes a completed query and displays its result count",
+            "(() => {const m=document.querySelector('.query-attempt').innerText"
+            ".match(/Returned records:\\s*(\\d+)/);return !!m && "
+            "document.querySelector('.flow-branch').innerText.includes("
+            "`Search completed · ${m[1]} sources`);})()",
         )
         capture("desktop-manual-plan", ".query-history")
         browser("click", '[data-action="start"]')
